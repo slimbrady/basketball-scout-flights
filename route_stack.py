@@ -11,14 +11,16 @@ BASE_URL = os.environ.get("MCP_BASE_URL", "https://mcp.routestack.ai")
 API_KEY = os.environ.get("ROUTESTACK_API_KEY")
 API_SECRET = os.environ.get("ROUTESTACK_API_SECRET")
 
-if not API_KEY or not API_SECRET:
-    try:
-        import streamlit as st
+try:
+    import streamlit as st
 
+    if "MCP_BASE_URL" not in os.environ:
+        BASE_URL = st.secrets.get("MCP_BASE_URL", BASE_URL)
+    if not API_KEY or not API_SECRET:
         API_KEY = API_KEY or st.secrets.get("ROUTESTACK_API_KEY")
         API_SECRET = API_SECRET or st.secrets.get("ROUTESTACK_API_SECRET")
-    except Exception:
-        pass
+except Exception:
+    pass
 
 
 def generate_auth_token():
